@@ -60,9 +60,15 @@ ContentGraph is split into two microservices so the slow, bursty AI workload can
                                          │
                                          ▼
                       Result stored in Redis cache (TTL 1h)
+                                         │  result returned to Django
+                                         ▼
+┌───────────────────────────────────────────────────────┐
+│  DJANGO SERVICE                                       │
+│  Result stored in PostgreSQL                          │
+└───────────────────────────────────────────────────────┘
                                          │
                                          ▼
-                       JSON result back to Django, then to user
+                              Returned to user
 ```
 
 ### Django service
@@ -89,7 +95,7 @@ Responsible for all AI logic. It consumes tasks from the queue and runs a LangGr
 4. **NLI Validator + Evals:** checks that the output is grounded and meets quality criteria. On failure, the **rewrite loop** sends it back to the Content Writer.
 5. **RAG fallback:** used when the research stage returns thin or unusable data.
 
-Results are cached in Redis (Upstash, TTL 1 hour). The cache is checked before the pipeline runs and written after validation passes.
+Results are cached in Redis (Upstash, TTL 1 hour). The cache is checked before the pipeline runs and written after validation passes. The validated result is then returned to the Django service, which stores it in **PostgreSQL** and delivers it to the user.
 
 ## Tech stack
 
