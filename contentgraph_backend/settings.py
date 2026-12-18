@@ -38,7 +38,7 @@ DEBUG = True #off this setting in next commit
 
 ALLOWED_HOSTS = ['contentgraph-backend.onrender.com',
                  'backend.contentgraph.io',
-                 'app.contentgraph.io',
+                 'app.contentgraph.in',
                  'contentgraph.vercel.app',
                  'localhost',
                  'contentgraph-ai-agent.onrender.com',
@@ -84,7 +84,7 @@ ROOT_URLCONF = 'contentgraph_backend.urls'
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "https://app.contentgraph.io",
+    "https://app.contentgraph.in",
     "https://contentgraph.vercel.app",  # exact match, no trailing slash
 ]
 
@@ -230,7 +230,7 @@ DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 UPSTASH_REDIS_URL=env('UPSTASH_REDIS_URL')
 UPSTASH_REDIS_REST_URL = env('UPSTASH_REDIS_REST_URL')
 UPSTASH_REDIS_REST_TOKEN = env('UPSTASH_REDIS_REST_TOKEN')
-FRONTEND_URL ='https://app.contentgraph.io'
+FRONTEND_URL ='https://app.contentgraph.in'
 
 RESEND_API_KEY=env('RESEND_API_KEY')
 SERVICE_JWT_PRIVATE_KEY = env('SERVICE_JWT_PRIVATE_KEY').strip()
